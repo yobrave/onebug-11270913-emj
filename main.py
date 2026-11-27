@@ -11,7 +11,7 @@ glyph = (pathlib.Path(__file__).resolve().parent / "entry.txt").read_text(
 ).strip()
 
 units = len(glyph)
-stands = SPAN[0] <= units <= SPAN[1]
+stands = SPAN[0] <= units <= SPAN[1] and glyph != ""
 
 if stands:
     hold = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
